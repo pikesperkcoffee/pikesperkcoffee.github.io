@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMMONS — A Protocol for Transmitting Complex Ideas</title>
+<meta name="description" content="COMMONS: a protocol for transmitting complex ideas without loss of fidelity. A living master record and a plain-language guide — readable by anyone, built to be handed to an AI. By Andrew Morton, Palmer Lake, CO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   COMMONS — v2.1  (the readable edition)
+   A protocol for transmitting complex ideas without loss of fidelity.
+   Two sections: the Master Record and the Plain Language Guide.
+   Same house charter as the complete record — cream paper, near-black
+   ink, brass accent. Archivo + Source Serif 4 + Fraunces + IBM Plex Mono.
+   ================================================================ */
+:root{
+  --paper:#faf7f0;
+  --paper-2:#f2ede1;
+  --ink:#181614;
+  --ink-2:#2a2620;
+  --muted:#6c665c;
+  --faint:#8d8778;
+  --rule:#d8d1c1;
+  --rule-hair:#e4dfcf;
+  --brass:#8a6a3c;
+  --brass-deep:#6f5220;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px 300px;
+  color:var(--ink);
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  font-optical-sizing:auto;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- SITENAV (fixed top-right mono pills) ---------- */
+.sitenav{
+  position:fixed;top:14px;right:16px;z-index:50;
+  display:flex;gap:7px;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+}
+.sitenav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:30px;padding:0 9px;
+  background:rgba(250,247,240,.9);
+  border:1px solid var(--rule);
+  color:var(--muted);text-decoration:none;letter-spacing:.04em;
+  backdrop-filter:blur(3px);
+  transition:color .15s,border-color .15s;
+}
+.sitenav a:hover{color:var(--brass);border-color:var(--brass)}
+
+/* ---------- TOP FLAG ---------- */
+.flag{
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);
+  padding:18px 112px 12px 0;
+  border-bottom:1px solid var(--rule-hair);
+}
+.flag .flag-r{color:var(--brass)}
+
+/* ---------- MASTHEAD ---------- */
+.masthead{padding:52px 0 34px;border-bottom:3px double var(--ink)}
+.masthead h1{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:900;
+  font-size:clamp(58px,15vw,120px);line-height:.9;letter-spacing:.015em;color:var(--ink);
+}
+.masthead .ver{
+  display:block;margin-top:16px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:14px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);
+}
+.masthead .strap{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(21px,4.4vw,27px);line-height:1.3;color:var(--ink-2);
+  margin-top:26px;max-width:30ch;
+}
+.byline{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;letter-spacing:.06em;color:var(--muted);
+  margin-top:28px;padding-top:18px;border-top:1px solid var(--rule-hair);
+}
+
+/* ---------- CONTENTS / JUMP NAV ---------- */
+.contents{margin:30px 0 4px}
+.contents .lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);display:block;margin-bottom:12px;
+}
+.contents ol{list-style:none;counter-reset:c}
+.contents li{counter-increment:c;margin:0 0 7px}
+.contents a{
+  font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;
+  color:var(--ink);text-decoration:none;display:inline-flex;align-items:baseline;gap:12px;
+}
+.contents a::before{
+  content:counter(c);
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--brass);min-width:16px;
+}
+.contents a:hover{color:var(--brass)}
+
+/* ---------- PART DIVIDERS ---------- */
+.part{margin:78px 0 30px;padding-top:8px}
+.part .kick{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--brass);display:block;margin-bottom:10px;
+}
+.part h2{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(34px,7vw,48px);line-height:1.02;letter-spacing:.005em;
+  color:var(--ink);padding-bottom:16px;border-bottom:2px solid var(--ink);
+}
+
+/* ---------- SECTIONS ---------- */
+h3{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:700;
+  font-size:22px;line-height:1.2;color:var(--ink);margin:40px 0 4px;letter-spacing:.005em;
+}
+h3 + p{margin-top:12px}
+p{margin:0 0 15px}
+.sub{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;
+  color:var(--brass-deep);margin:26px 0 4px;letter-spacing:.01em;
+}
+.lede-it{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:17.5px;line-height:1.5;color:var(--ink-2);margin-top:2px;
+}
+
+/* ---------- FRAMED BOX ("one thing to remember") ---------- */
+.box.remember{
+  border:1px solid var(--rule);background:var(--paper-2);
+  padding:24px 26px;margin:30px 0;
+}
+.box .boxhead{margin-bottom:14px}
+.box .boxtitle{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:var(--brass-deep)}
+.box p:last-child{margin-bottom:0}
+
+/* ---------- PROMPT CHIPS ---------- */
+.chipgroup{margin:22px 0}
+.chipgroup .cat{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;
+}
+.chip{
+  background:var(--paper-2);border:1px solid var(--rule-hair);
+  padding:13px 17px;margin:0 0 9px;font-size:15.5px;line-height:1.45;color:var(--ink-2);
+}
+.chip::before{content:"\201C"}
+.chip::after{content:"\201D"}
+
+/* ---------- SIMPLE NUMBERED STEPS ---------- */
+ol.steps{margin:18px 0 10px;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:34px;margin:0 0 12px}
+ol.steps li::before{
+  content:counter(s) ".";position:absolute;left:0;top:0;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--brass);
+}
+
+.closing-it{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:19px;color:var(--ink-2);margin:26px 0 0;
+}
+
+/* ---------- COLOPHON ---------- */
+.colophon{margin-top:72px;padding-top:30px;border-top:3px double var(--ink);text-align:center}
+.colophon .mark{font-family:'Archivo',sans-serif;font-weight:900;font-size:17px;letter-spacing:.14em;color:var(--ink)}
+.colophon .sig{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px;color:var(--ink-2);margin-top:14px;line-height:1.5}
+.colophon .foot{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-top:20px;line-height:1.9;
+}
+
+/* ---------- JUSTIFY ON WIDER SCREENS ---------- */
+@media(min-width:721px){
+  .body p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  .masthead{padding:40px 0 28px}
+  .sitenav{top:10px;right:10px}
+  .flag{padding-right:0}
+  .flag .flag-r{display:none}
+  .box.remember{padding:18px 18px}
+  .chip{font-size:15px}
+}
+@media(max-width:375px){
+  .masthead h1{font-size:52px}
+  .wrap{padding:0 15px 64px}
+}
+
+/* ---------- DOWNLOAD PDF BUTTON ---------- */
+.pdfget{margin-top:22px}
+.pdfget a{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brass-deep);text-decoration:none;
+  border:1px solid var(--brass);padding:9px 16px;
+  background:rgba(255,255,255,.45);
+  transition:background .15s,color .15s;
+}
+.pdfget a:hover{background:var(--brass);color:var(--paper)}
+.pdfget .ar{font-size:15px;line-height:1}
+
+/* ---------- COMPLETE-RECORD CROSS-LINK (quiet door to v4) ---------- */
+.also{
+  margin-top:22px;padding-top:16px;border-top:1px solid var(--rule-hair);
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+  color:var(--muted);line-height:1.7;
+}
+.also a{color:var(--brass-deep);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:1px}
+.also a:hover{color:var(--brass)}
+.also .note{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:9.5px;color:var(--faint);margin-top:5px}
+
+/* ---------- PRINT / PDF EXPORT ---------- */
+@media print{
+  .sitenav,.pdfget,.also{display:none!important}
+  body{background:#fff!important;color:#000;font-size:11.5pt;line-height:1.5}
+  .wrap{max-width:none;padding:0}
+  .flag{padding-right:0;border-color:#ccc}
+  .flag .flag-r{display:inline;color:var(--brass)}
+  .masthead{padding-top:0}
+  .masthead h1{font-size:62pt}
+  .part{margin-top:34pt}
+  .part h2,h3{break-after:avoid}
+  .box.remember,.chipgroup,.chip,ol.steps li,.colophon{break-inside:avoid}
+  .body p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d96582643394ddc936db1a9f71afdb8"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site navigation">
+  <a href="../index.html" title="Back one page (up one directory)" aria-label="Back one page, up one directory">../</a>
+  <a href="../index.html" title="Site index (root)" aria-label="Site index, root">/</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="flag">
+    <span>Commons &middot; commons.html</span>
+    <span class="flag-r">A communication protocol</span>
+  </div>
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead">
+    <h1>COMMONS</h1>
+    <span class="ver">Version 2.1</span>
+    <p class="strap">A protocol for transmitting complex ideas without loss of fidelity</p>
+    <div class="byline">Andrew Morton &middot; Palmer Lake, CO &middot; May 2026</div>
+    <div class="pdfget"><a href="commons.pdf" download="COMMONS-v2.1.pdf"><span class="ar">&#8595;</span> Download PDF</a></div>
+  </header>
+
+  <!-- ===================== CONTENTS ===================== -->
+  <nav class="contents" aria-label="Contents">
+    <span class="lbl">This document contains two sections</span>
+    <ol>
+      <li><a href="#part-one">The Master Record</a></li>
+      <li><a href="#part-two">Plain Language Guide</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== PART ONE ===================== -->
+  <section class="part" id="part-one">
+    <span class="kick">Part One</span>
+    <h2>The Master Record</h2>
+  </section>
+
+  <div class="body">
+    <h3>The Problem</h3>
+    <p>Human knowledge and collaboration tools solve the wrong problem. Email moves messages. Slack moves tasks. Wikis store information. None of them solve the fundamental problem of how a complex idea reaches different people in ways that are personally meaningful to each of them without losing the integrity of the original.</p>
+    <p>The result is that good ideas die in translation. Or never travel at all.</p>
+
+    <h3>The Structure</h3>
+    <p>A canonical living document sits at the center. Call it the master record. It contains the core idea in its most complete and honest form.</p>
+    <p>At every access point sits an AI instance. The AI's job is translation — not changing the idea but rendering it legible in the specific context of the person receiving it. A physicist gets one entry point. A water district manager gets another. A software developer gets another. Same document. Different doors.</p>
+    <p>Contributions flow back in. The master record evolves. The AI handles the noise so humans only engage with signal relevant to them.</p>
+
+    <h3>The Protocol</h3>
+    <p>This is the update V1 didn't have. COMMONS is not just a document format. It is a communication protocol.</p>
+    <p>The protocol header is embedded at the top of every master record. It tells the AI what it is holding, how to behave, and what the master record is for. The sender writes it once.</p>
+    <p>The unpacking instruction is the new email. One line. Written by the sender for each recipient. "Explain this to a software engineer." "How would this apply to water infrastructure?" "What is the business opportunity here?" The instruction opens the door. The AI walks the recipient through it.</p>
+    <p>The recipient does not get a document. They get a conversation — interactive, specific to their background and context, rendered from the same complete source. Nobody gets a dumbed-down version. They get their version.</p>
+    <p>The sender writes the master once. The unpacking instruction is one line per recipient. The AI does the rest.</p>
+
+    <h3>The Architecture</h3>
+    <p>This is structurally identical to the Talmud. Central text. Interpretation layer. Accumulated commentary that enriches without replacing the original. The difference is the interpretation happens in real time via AI rather than across centuries via rabbinical commentary.</p>
+    <p>The protocol is model-agnostic. Any capable current AI reads the master and translates it. As models improve, the translations get better without touching the master. The idea compounds in value over time without anyone maintaining it.</p>
+
+    <h3>What This Replaces</h3>
+    <p>The academic paper system is broken this way. A landmark paper gets summarized, the summary gets cited, the citation drifts from the original, the original idea is now a telephone game. COMMONS fixes that structurally.</p>
+    <p>Corporate knowledge has the same problem. The person who understood why a decision was made leaves the company. The institutional memory is gone. COMMONS is a living master that does not depend on any individual being in the room.</p>
+    <p>Every domain where complex ideas need to travel across different levels of expertise without getting flattened into a summary or distorted in translation. Science. Policy. Business. Education. Medicine. Law.</p>
+
+    <h3>The Familiar Anchor</h3>
+    <p>Think Slack but the channel is a living idea not a project. The AI is the translator not the search bar. The output is understanding not task completion. The unpacking instruction is the subject line. The conversation that follows is the email — except it writes itself for whoever opened it.</p>
+
+    <h3>Proof of Concept</h3>
+    <p>This document. Sent with simple instructions. If the AI unpacks it usefully and the idea lands — the concept works. If it doesn't — the concept needs more work. The medium demonstrates the message before a single line of code gets written.</p>
+    <p>V1 of this document was used to transmit a planetary-scale water infrastructure framework to an AI. The AI translated it accurately for a general audience, a technical audience, and a policy audience using only the master record and a one-line instruction per recipient. The idea traveled intact. The proof ran before any code existed.</p>
+
+    <h3>How To Use This Document</h3>
+    <p>Hand this to an AI. Give it one instruction: how would this apply to what you are building.</p>
+    <p>If the idea lands — you will know what to do next. If it doesn't — the concept needs more work. Either outcome is useful.</p>
+
+    <h3>The Invitation</h3>
+    <p>Build it. It is yours. The only requirement is that it stays open enough that ideas can travel freely across the people who need them.</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--muted);margin-top:4px;">Andrew Morton &middot; Palmer Lake, CO &middot; May 2026</p>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <section class="part" id="part-two">
+    <span class="kick">Part Two</span>
+    <h2>Plain Language Guide</h2>
+  </section>
+
+  <div class="body">
+    <h3>Start Here</h3>
+    <div class="sub">What is this?</div>
+    <p>COMMONS is a compression tool for big ideas.</p>
+    <p>You write down your idea once, as completely and honestly as you can. Then you hand it to an AI with one simple instruction about who needs to understand it. The AI does the rest — it translates the idea into language that works for that specific person.</p>
+    <p>Same idea. Different people. No dumbing down. Just the right door for whoever is walking through it.</p>
+
+    <div class="box remember">
+      <div class="boxhead"><span class="boxtitle">The one thing to remember</span></div>
+      <p>The document is the master. The AI is the translator. You are the person who decides who needs to understand the idea and how.</p>
+      <p>You don't need to rewrite anything. You just need one line telling the AI who it's talking to.</p>
+    </div>
+
+    <h3>Try these</h3>
+    <p class="lede-it">Copy and paste any of these to get started.</p>
+
+    <div class="chipgroup">
+      <div class="cat">For your customers</div>
+      <div class="chip">Explain this to a homeowner who just had a flood and is stressed out about insurance.</div>
+      <div class="chip">How would this help me explain my services to a first-time customer?</div>
+      <div class="chip">Write me a simple one-page summary of this for someone who has never heard of my business.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For your team</div>
+      <div class="chip">Explain this to a new employee on their first week.</div>
+      <div class="chip">What are the three most important things someone needs to know to do this job well?</div>
+      <div class="chip">Turn this into a simple checklist for a technician in the field.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For other businesses</div>
+      <div class="chip">How could this apply to a small business owner who needs to explain technical work to non-technical clients?</div>
+      <div class="chip">What's the business opportunity here for someone in the service industry?</div>
+      <div class="chip">Explain this to someone who runs a carpet cleaning and restoration business.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For understanding the idea itself</div>
+      <div class="chip">Explain this in plain English like I have no technical background.</div>
+      <div class="chip">What problem does this solve and why does it matter?</div>
+      <div class="chip">Give me three specific things I could do with this tomorrow.</div>
+    </div>
+
+    <h3>How it works — simply</h3>
+    <ol class="steps">
+      <li>Hand this document to an AI (Claude, ChatGPT, or any capable AI assistant).</li>
+      <li>Type one sentence about who you're trying to reach or what you want to know.</li>
+      <li>Read what comes back. Ask follow-up questions if you need to.</li>
+      <li>That's it. The document did the work.</li>
+    </ol>
+
+    <h3>One tip that makes it work better</h3>
+    <p>The more specific your instruction, the better the answer. Instead of "explain this" try "explain this to a homeowner who is worried about mold after a flood." The AI uses that context to open the right door.</p>
+    <p class="closing-it">The idea is yours to use. Pass it on if it helps someone.</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--muted);margin-top:10px;">Andrew Morton &middot; Palmer Lake, CO &middot; May 2026</p>
+  </div>
+
+  <!-- ===================== COLOPHON ===================== -->
+  <footer class="colophon">
+    <div class="mark">COMMONS</div>
+    <div class="sig">The readable edition.<br>Andrew Morton<br>May 2026 — Palmer Lake, Colorado</div>
+    <div class="foot">
+      A living record &middot; model-agnostic &middot; free to build on<br>
+      Hand it to an AI &middot; give it one instruction
+    </div>
+  </footer>
+
+  <!-- Quiet door to the complete record (v4) — for a reader who wants the
+       production-run field findings behind the readable edition. -->
+  <div class="also">
+    <a href="commons-complete.html">The complete record &rarr;</a>
+    <span class="note">Field findings from the production run &middot; COMMONS v4.0</span>
+  </div>
+
+</div>
+</body>
+</html>

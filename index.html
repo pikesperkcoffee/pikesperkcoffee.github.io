@@ -7,7 +7,7 @@
 <meta name="description" content="A one-page broadsheet indexing the active work of Andrew Morton — Morkat Coffee LLC, Pikes Perk Coffee Roasters, Morton Millworks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,50..100;1,9..144,400..900,50..100&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Oswald:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,50..100;1,9..144,400..900,50..100&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Oswald:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400&family=Barlow+Condensed:wght@500;600;700&family=Archivo:wght@700;800;900&family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* ================================================================
    THE MORTON REGISTER
@@ -360,7 +360,6 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
 .grid::-webkit-scrollbar-track{background:rgba(0,0,0,.10)}
 .grid::-webkit-scrollbar-thumb{background:#7a6b5a;border-radius:3px}
 .grid::-webkit-scrollbar-thumb:hover{background:#5c4e3e}
-}
 .panel{
   padding:20px 20px 22px;
   border:1px solid var(--rule);
@@ -983,6 +982,115 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
 .panel.tile-stonemachine-mini .foot .cta{color:#5c1e0f;text-decoration:none;border-bottom:1px solid #5c1e0f;padding-bottom:1px}
 .panel.tile-stonemachine-mini .pdf-pill{background:#8a5a1e;color:#ddd1b6;font-weight:700}
 
+/* -------- COMMONS panel — samples the protocol's own charter aesthetic
+   (warm cream paper, near-black ink, brass accent, heavy Archivo wordmark
+   over Source Serif body, IBM Plex Mono labels). The readable edition —
+   the primer the archive runs on. */
+.panel.tile-commons-mini{
+  background:#faf7f0;color:#181614;
+  border-top:3px solid #8a6a3c;
+  font-family:'Source Serif 4',Georgia,serif;
+  padding:20px 22px 22px;position:relative;
+}
+.panel.tile-commons-mini:hover{background:#f4ecd9}
+.panel.tile-commons-mini .eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:#8a6a3c;font-weight:700;margin-bottom:12px;
+}
+.panel.tile-commons-mini h4{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:900;
+  font-size:30px;line-height:.92;letter-spacing:.01em;
+  color:#181614;margin-bottom:8px;
+  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+}
+.panel.tile-commons-mini h4 .vtag{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:11px;letter-spacing:.12em;color:#8a6a3c;
+}
+.panel.tile-commons-mini .deck{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-size:15px;line-height:1.35;color:#2a2620;margin-bottom:10px;
+}
+.panel.tile-commons-mini .lede{
+  font-size:14px;line-height:1.55;color:#3a3730;margin-bottom:12px;
+}
+.panel.tile-commons-mini .lede strong{color:#6f5220;font-weight:600}
+.panel.tile-commons-mini .foot{
+  margin-top:auto;padding-top:10px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:#8a8272;
+  border-top:1px solid #e4dfcf;
+}
+.panel.tile-commons-mini .foot .cta{color:#8a6a3c;text-decoration:none;border-bottom:1px solid #8a6a3c;padding-bottom:1px}
+
+/* -------- U.S. Materials Transition panel — samples the tool's own
+   graphics-desk aesthetic (white ground, black ink, vermilion shortfall,
+   Sofia Sans Condensed 800 titles, Instrument Sans text). A live commodity
+   ledger: the signature device is a mini shortfall ledger. */
+.panel.tile-materials-mini{
+  background:#ffffff;color:#111111;
+  border-top:3px solid #ff4a1c;
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  padding:20px 22px 22px;position:relative;
+}
+.panel.tile-materials-mini:hover{background:#faf7f5}
+.panel.tile-materials-mini .eyebrow{
+  font-family:'Instrument Sans',sans-serif;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#ff4a1c;font-weight:700;margin-bottom:10px;
+}
+.panel.tile-materials-mini h4{
+  font-family:'Sofia Sans Condensed','Arial Narrow',sans-serif;font-weight:800;
+  font-size:27px;line-height:1;letter-spacing:-.02em;
+  color:#111111;margin-bottom:8px;
+}
+.panel.tile-materials-mini .deck{
+  font-family:'Sofia Sans Condensed','Arial Narrow',sans-serif;font-weight:700;
+  font-size:17px;line-height:1.08;letter-spacing:-.01em;color:#111;margin-bottom:12px;
+}
+.panel.tile-materials-mini .ledgermini{margin:0 0 12px}
+.panel.tile-materials-mini .lrow{
+  display:grid;grid-template-columns:5em 1fr 2.6em;align-items:center;gap:8px;margin:0 0 5px;font-size:12px;
+}
+.panel.tile-materials-mini .lrow .lnm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111}
+.panel.tile-materials-mini .lrow .ltrack{height:10px;background:#f0ece9;position:relative}
+.panel.tile-materials-mini .lrow .lbar{position:absolute;left:0;top:0;bottom:0;background:#ff4a1c}
+.panel.tile-materials-mini .lrow .lval{text-align:right;font-variant-numeric:tabular-nums;color:#6b6460;font-size:11px}
+.panel.tile-materials-mini .lede{
+  font-size:14px;line-height:1.55;color:#45413d;margin-bottom:12px;
+}
+.panel.tile-materials-mini .lede strong{color:#111;font-weight:700}
+.panel.tile-materials-mini .foot{
+  margin-top:auto;padding-top:10px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:#8a8272;font-weight:600;
+  border-top:1px solid #e3deda;
+}
+.panel.tile-materials-mini .foot .cta{color:#ff4a1c;text-decoration:none;border-bottom:1px solid #ff4a1c;padding-bottom:1px}
+
+/* -------- COMMONS ANCHOR — standing "start here" on-ramp in the foot
+   matter. The readable COMMONS primer, framed for a reader new to AI.
+   Permanent furniture, not a dated feed item. */
+.commons-anchor{
+  margin-top:26px;padding:16px 20px;
+  border:1px solid var(--rule);border-left:3px solid #8a6a3c;
+  background:var(--paper-2);
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  font-family:'Source Serif 4',Georgia,serif;font-size:15px;line-height:1.5;color:var(--ink-2);
+}
+.commons-anchor .k{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:#8a6a3c;font-weight:700;white-space:nowrap;
+}
+.commons-anchor .t{flex:1;min-width:220px}
+.commons-anchor a{color:var(--ink);text-decoration:none;border-bottom:1px solid #8a6a3c;font-weight:600}
+.commons-anchor a:hover{color:#8a6a3c}
+
 /* ---------- WIRE (RSS placeholder) ---------- */
 .wire{
   border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
@@ -1080,7 +1188,7 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
   <div class="flag">
     <span>Palmer Lake, Colorado</span>
     <!-- DATELINE — bump this to the current date on every index update. -->
-    <span>Sunday, October 11, 2026</span>
+    <span>Sunday, November 29, 2026</span>
   </div>
 
   <!-- ============================================================
@@ -1273,6 +1381,33 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
        ============================================================ -->
   <div class="grid">
 
+    <a class="panel tile-materials-mini" href="us-materials-transition/us-materials-transition.html" aria-label="U.S. Materials Transition — a supply stress test of 46 materials" data-updated="2026-11-29">
+      <div class="eyebrow">Field Notes &middot; Interactive</div>
+      <h4>U.S. Materials Transition</h4>
+      <div class="deck">What if the U.S. had to supply its own materials?</div>
+      <div class="ledgermini" aria-hidden="true">
+        <div class="lrow"><span class="lnm">Rubidium</span><span class="ltrack"><span class="lbar" style="width:74%"></span></span><span class="lval">74%</span></div>
+        <div class="lrow"><span class="lnm">Beryllium</span><span class="ltrack"><span class="lbar" style="width:70%"></span></span><span class="lval">70%</span></div>
+        <div class="lrow"><span class="lnm">Rhenium</span><span class="ltrack"><span class="lbar" style="width:66%"></span></span><span class="lval">66%</span></div>
+      </div>
+      <div class="lede">46 materials the U.S. economy runs on &mdash; copper and steel to lithium, rare earths and uranium. If imports wound down over ten years, how much could be met from domestic mines, refineries, recycling and nearby neighbors? <strong>Defense is supplied first; the shortfall falls on civilian users.</strong> Move the switches and the whole ledger recomputes.</div>
+      <div class="foot">
+        <span>Palmer Lake &middot; Nov 2026</span>
+        <span class="cta">Open the model &rarr;</span>
+      </div>
+    </a>
+
+    <a class="panel tile-commons-mini" href="commons/commons.html" aria-label="COMMONS — a protocol for transmitting complex ideas" data-updated="2026-11-29">
+      <div class="eyebrow">The Protocol &middot; Read First</div>
+      <h4>COMMONS<span class="vtag">v2.1</span></h4>
+      <div class="deck">A protocol for transmitting complex ideas without loss of fidelity.</div>
+      <div class="lede">A living record sits at the center; at every access point an AI translates it for the person receiving it. A physicist gets one door, a water manager another &mdash; <strong>same idea, different people, no dumbing down</strong>. You write it once; the AI opens the right door for whoever walks through.</div>
+      <div class="foot">
+        <span>Read before your first AI session</span>
+        <span class="cta">Start here &rarr;</span>
+      </div>
+    </a>
+
     <a class="panel tile-powershed-mini" href="colorados-powershed/colorados-powershed.html" aria-label="Colorado's Powershed — water infrastructure as an energy system" data-updated="2026-08-14">
       <div class="eyebrow">Field Notes &middot; Interactive</div>
       <h4>Colorado's Powershed</h4>
@@ -1408,6 +1543,14 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
       </div>
     </div>
   </section>
+
+  <!-- ============================================================
+       COMMONS ANCHOR — standing on-ramp for readers new to AI
+       ============================================================ -->
+  <aside class="commons-anchor" aria-label="Start here — COMMONS">
+    <span class="k">Start Here</span>
+    <span class="t">New to working with AI? <a href="commons/commons.html">Read COMMONS first &rarr;</a> &mdash; a one-page primer on handing an idea to an AI without losing it. The protocol this whole archive runs on.</span>
+  </aside>
 
   <!-- ============================================================
        COLOPHON

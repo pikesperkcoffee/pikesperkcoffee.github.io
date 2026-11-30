@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMMONS — A Protocol for Transmitting Complex Ideas</title>
+<meta name="description" content="COMMONS: a protocol for transmitting complex ideas without loss of fidelity. A living master record, an AI translation layer, and a plain-language guide. By Andrew Morton, Palmer Lake, CO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   COMMONS — v4.0
+   A protocol for transmitting complex ideas without loss of fidelity.
+   The foundational charter of the archive. Rendered in the house
+   paper palette: warm cream, near-black ink, brass accent.
+   Archivo (structure) + Source Serif 4 (body) + Fraunces italic
+   (strap) + IBM Plex Mono (labels / filecodes / sitenav).
+   ================================================================ */
+:root{
+  --paper:#faf7f0;
+  --paper-2:#f2ede1;
+  --paper-3:#efe9db;
+  --ink:#181614;
+  --ink-2:#2a2620;
+  --muted:#6c665c;
+  --faint:#8d8778;
+  --rule:#d8d1c1;
+  --rule-hair:#e4dfcf;
+  --brass:#8a6a3c;
+  --brass-deep:#6f5220;
+  --brass-tint:#f4ecd9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:300px 300px;
+  color:var(--ink);
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  font-optical-sizing:auto;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- SITENAV (fixed top-right mono pills) ---------- */
+.sitenav{
+  position:fixed;top:14px;right:16px;z-index:50;
+  display:flex;gap:7px;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+}
+.sitenav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:30px;padding:0 9px;
+  background:rgba(250,247,240,.9);
+  border:1px solid var(--rule);
+  color:var(--muted);text-decoration:none;letter-spacing:.04em;
+  backdrop-filter:blur(3px);
+  transition:color .15s,border-color .15s;
+}
+.sitenav a:hover{color:var(--brass);border-color:var(--brass)}
+
+/* ---------- TOP FLAG ---------- */
+.flag{
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);
+  padding:18px 112px 12px 0;   /* right pad clears the fixed sitenav pills */
+  border-bottom:1px solid var(--rule-hair);
+}
+.flag .flag-r{color:var(--brass)}
+
+/* ---------- MASTHEAD ---------- */
+.masthead{padding:52px 0 34px;border-bottom:3px double var(--ink)}
+.masthead h1{
+  font-family:'Archivo',system-ui,sans-serif;
+  font-weight:900;
+  font-size:clamp(58px,15vw,120px);
+  line-height:.9;letter-spacing:.015em;
+  color:var(--ink);
+}
+.masthead .ver{
+  display:block;margin-top:16px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:14px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--brass);
+}
+.masthead .strap{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-weight:400;font-size:clamp(21px,4.4vw,27px);
+  line-height:1.3;color:var(--ink-2);
+  margin-top:26px;max-width:30ch;
+}
+.byline{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;letter-spacing:.06em;color:var(--muted);
+  margin-top:28px;padding-top:18px;border-top:1px solid var(--rule-hair);
+}
+
+/* ---------- CONTENTS / JUMP NAV ---------- */
+.contents{margin:30px 0 4px}
+.contents .lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);display:block;margin-bottom:12px;
+}
+.contents ol{list-style:none;counter-reset:c}
+.contents li{counter-increment:c;margin:0 0 7px}
+.contents a{
+  font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;
+  color:var(--ink);text-decoration:none;
+  display:inline-flex;align-items:baseline;gap:12px;
+}
+.contents a::before{
+  content:counter(c);
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;
+  color:var(--brass);min-width:16px;
+}
+.contents a:hover{color:var(--brass)}
+
+/* ---------- VERSION NOTES (brass-border cream callouts) ---------- */
+.vnote{
+  background:var(--paper-2);
+  border-left:3px solid var(--brass);
+  padding:18px 22px;margin:22px 0;
+  font-size:15.5px;line-height:1.56;color:var(--ink-2);
+}
+.vnote .tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-weight:700;font-size:12px;letter-spacing:.08em;
+  color:var(--brass-deep);
+}
+
+/* ---------- PART DIVIDERS ---------- */
+.part{margin:78px 0 30px;padding-top:8px}
+.part .kick{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--brass);display:block;margin-bottom:10px;
+}
+.part h2{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(34px,7vw,48px);line-height:1.02;letter-spacing:.005em;
+  color:var(--ink);padding-bottom:16px;border-bottom:2px solid var(--ink);
+}
+.part .lede-it{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:17.5px;line-height:1.5;color:var(--ink-2);
+  margin-top:22px;
+}
+
+/* ---------- SECTIONS ---------- */
+h3{
+  font-family:'Archivo',system-ui,sans-serif;font-weight:700;
+  font-size:22px;line-height:1.2;color:var(--ink);
+  margin:40px 0 4px;letter-spacing:.005em;
+}
+h3 + p{margin-top:12px}
+p{margin:0 0 15px}
+.body p{text-align:left}
+.sub{  /* the plain-language micro-label e.g. "What is this?" */
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;
+  color:var(--brass-deep);margin:26px 0 4px;letter-spacing:.01em;
+}
+
+/* run-in bold lead-ins (Managing the Collaboration etc.) */
+.runin > b, p .lead{
+  font-weight:700;color:var(--ink);
+}
+
+/* ---------- NUMBERED ARTIFACT LIST ---------- */
+ol.arts{list-style:none;counter-reset:a;margin:20px 0 10px}
+ol.arts > li{
+  counter-increment:a;position:relative;
+  padding:0 0 0 46px;margin:0 0 16px;
+}
+ol.arts > li::before{
+  content:counter(a);
+  position:absolute;left:0;top:1px;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;
+  color:var(--paper);background:var(--brass);
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+ol.arts b{font-weight:700}
+
+/* ---------- FRAMED BOX (ADDED V4.0 + "one thing to remember") ---------- */
+.box{
+  border:1.5px solid var(--ink);
+  padding:24px 26px;margin:30px 0;
+  background:rgba(255,255,255,.35);
+}
+.box .boxhead{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.box .boxtitle{
+  font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:var(--ink);
+}
+.box.remember .boxtitle{color:var(--brass-deep)}
+.box.remember{border-color:var(--rule);background:var(--paper-2)}
+.pill{
+  font-family:'IBM Plex Mono',monospace;font-weight:700;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper);background:var(--brass);
+  padding:3px 9px;
+}
+.box p:last-child{margin-bottom:0}
+
+/* ---------- RETIRED RIDERS (left-rule items) ---------- */
+.riders{margin:18px 0 14px}
+.riders .rider{
+  border-left:2px solid var(--rule);
+  padding:2px 0 2px 20px;margin:0 0 16px;
+}
+.riders .rider b{font-weight:700}
+
+/* ---------- PROMPT CHIPS (Plain Language "Try these") ---------- */
+.chipgroup{margin:22px 0}
+.chipgroup .cat{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:10px;
+}
+.chip{
+  background:var(--paper-2);
+  border:1px solid var(--rule-hair);
+  padding:13px 17px;margin:0 0 9px;
+  font-size:15.5px;line-height:1.45;color:var(--ink-2);
+}
+.chip::before{content:"\201C"}
+.chip::after{content:"\201D"}
+
+/* ---------- SIMPLE NUMBERED STEPS ---------- */
+ol.steps{margin:18px 0 10px;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{
+  counter-increment:s;position:relative;padding-left:34px;margin:0 0 12px;
+}
+ol.steps li::before{
+  content:counter(s) ".";
+  position:absolute;left:0;top:0;
+  font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--brass);
+}
+
+.closing-it{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;
+  font-size:19px;color:var(--ink-2);margin:26px 0 0;
+}
+
+/* ---------- EDITION CROSS-LINK (back to the readable edition) ---------- */
+.editionlink{
+  margin-top:18px;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+  color:var(--muted);
+}
+.editionlink a{color:var(--brass-deep);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:1px;font-weight:600}
+.editionlink a:hover{color:var(--brass)}
+
+/* ---------- COLOPHON / FOOTER ---------- */
+.colophon{
+  margin-top:72px;padding-top:30px;
+  border-top:3px double var(--ink);
+  text-align:center;
+}
+.colophon .mark{
+  font-family:'Archivo',sans-serif;font-weight:900;font-size:17px;
+  letter-spacing:.14em;color:var(--ink);
+}
+.colophon .sig{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-size:16px;color:var(--ink-2);margin-top:14px;line-height:1.5;
+}
+.colophon .foot{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-top:20px;line-height:1.9;
+}
+
+/* ---------- JUSTIFY ON WIDER SCREENS (signature device of the PDF) ---------- */
+@media(min-width:721px){
+  .body p, .vnote, ol.arts li, .riders .rider{
+    text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  .masthead{padding:40px 0 28px}
+  .sitenav{top:10px;right:10px}
+  .flag{padding-right:0}
+  .flag .flag-r{display:none}
+  .box,.vnote{padding:18px 18px}
+  .chip{font-size:15px}
+}
+@media(max-width:375px){
+  .masthead h1{font-size:52px}
+  .wrap{padding:0 15px 64px}
+}
+</style>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d96582643394ddc936db1a9f71afdb8"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site navigation">
+  <a href="../index.html" title="Back one page (up one directory)" aria-label="Back one page, up one directory">../</a>
+  <a href="../index.html" title="Site index (root)" aria-label="Site index, root">/</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="flag">
+    <span>Commons &middot; commons.html</span>
+    <span class="flag-r">A communication protocol</span>
+  </div>
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead">
+    <h1>COMMONS</h1>
+    <span class="ver">Version 4.0</span>
+    <p class="strap">A protocol for transmitting complex ideas without loss of fidelity</p>
+    <div class="byline">Andrew Morton &middot; Palmer Lake, CO &middot; September 2026</div>
+    <div class="editionlink"><a href="commons.html">&larr; The readable edition</a> &middot; the two-section primer, without the field report</div>
+  </header>
+
+  <!-- ===================== CONTENTS ===================== -->
+  <nav class="contents" aria-label="Contents">
+    <span class="lbl">This document contains three sections</span>
+    <ol>
+      <li><a href="#part-one">The Master Record</a></li>
+      <li><a href="#part-two">Field Extensions</a></li>
+      <li><a href="#part-three">Plain Language Guide</a></li>
+    </ol>
+  </nav>
+
+  <div class="vnote">
+    <span class="tag">VERSION 3.0 NOTE</span> — The Master Record and Plain Language Guide below are the original COMMONS core, preserved intact — the language is proven and unchanged. Between them sits a new middle section, Field Extensions, added after COMMONS was run through its first extended production build (an eighteen-document open technical specification family, developed to filing readiness entirely through the protocol). The core is frozen; the extensions accrete. Where an extension and the core appear to differ, the core governs and the extension is commentary.
+  </div>
+
+  <div class="vnote">
+    <span class="tag">VERSION 4.0 NOTE</span> — Core and Plain Language Guide unchanged. One extension added to Part Two — <em>Frames travel with artifacts</em>, filed under The Transfer Mechanism. It addresses what the handoff carries that the four artifacts were not designed to catch: not content, but the framing embedded in a document's structure. The finding is dated September 2026 and arose from examining chained-artifact work outside the original production run.
+  </div>
+
+  <!-- ===================== PART ONE ===================== -->
+  <section class="part" id="part-one">
+    <span class="kick">Part One</span>
+    <h2>The Master Record</h2>
+  </section>
+
+  <div class="body">
+    <h3>The Problem</h3>
+    <p>Human knowledge and collaboration tools solve the wrong problem. Email moves messages. Slack moves tasks. Wikis store information. None of them solve the fundamental problem of how a complex idea reaches different people in ways that are personally meaningful to each of them without losing the integrity of the original.</p>
+    <p>The result is that good ideas die in translation. Or never travel at all.</p>
+
+    <h3>The Structure</h3>
+    <p>A canonical living document sits at the center. Call it the master record. It contains the core idea in its most complete and honest form.</p>
+    <p>At every access point sits an AI instance. The AI's job is translation — not changing the idea but rendering it legible in the specific context of the person receiving it. A physicist gets one entry point. A water district manager gets another. A software developer gets another. Same document. Different doors.</p>
+    <p>Contributions flow back in. The master record evolves. The AI handles the noise so humans only engage with signal relevant to them.</p>
+
+    <h3>The Protocol</h3>
+    <p>This is the update V1 didn't have. COMMONS is not just a document format. It is a communication protocol.</p>
+    <p>The protocol header is embedded at the top of every master record. It tells the AI what it is holding, how to behave, and what the master record is for. The sender writes it once.</p>
+    <p>The unpacking instruction is the new email. One line. Written by the sender for each recipient. "Explain this to a software engineer." "How would this apply to water infrastructure?" "What is the business opportunity here?" The instruction opens the door. The AI walks the recipient through it.</p>
+    <p>The recipient does not get a document. They get a conversation — interactive, specific to their background and context, rendered from the same complete source. Nobody gets a dumbed-down version. They get their version.</p>
+    <p>The sender writes the master once. The unpacking instruction is one line per recipient. The AI does the rest.</p>
+
+    <h3>The Architecture</h3>
+    <p>This is structurally identical to the Talmud. Central text. Interpretation layer. Accumulated commentary that enriches without replacing the original. The difference is the interpretation happens in real time via AI rather than across centuries via rabbinical commentary.</p>
+    <p>The protocol is model-agnostic. Any capable current AI reads the master and translates it. As models improve, the translations get better without touching the master. The idea compounds in value over time without anyone maintaining it.</p>
+
+    <h3>What This Replaces</h3>
+    <p>The academic paper system is broken this way. A landmark paper gets summarized, the summary gets cited, the citation drifts from the original, the original idea is now a telephone game. COMMONS fixes that structurally.</p>
+    <p>Corporate knowledge has the same problem. The person who understood why a decision was made leaves the company. The institutional memory is gone. COMMONS is a living master that does not depend on any individual being in the room.</p>
+    <p>Every domain where complex ideas need to travel across different levels of expertise without getting flattened into a summary or distorted in translation. Science. Policy. Business. Education. Medicine. Law.</p>
+
+    <h3>The Familiar Anchor</h3>
+    <p>Think Slack but the channel is a living idea not a project. The AI is the translator not the search bar. The output is understanding not task completion. The unpacking instruction is the subject line. The conversation that follows is the email — except it writes itself for whoever opened it.</p>
+
+    <h3>Proof of Concept</h3>
+    <p>This document. Sent with simple instructions. If the AI unpacks it usefully and the idea lands — the concept works. If it doesn't — the concept needs more work. The medium demonstrates the message before a single line of code gets written.</p>
+    <p>An early version of this protocol was used to transmit a large, complex technical framework to an AI. The AI translated it accurately for a general audience, a technical audience, and a policy audience using only the master record and a one-line instruction per recipient. The idea traveled intact. The proof ran before any code existed.</p>
+
+    <h3>How To Use This Document</h3>
+    <p>Hand this to an AI. Give it one instruction: how would this apply to what you are building.</p>
+    <p>If the idea lands — you will know what to do next. If it doesn't — the concept needs more work. Either outcome is useful.</p>
+
+    <h3>The Invitation</h3>
+    <p>Build it. It is yours. The only requirement is that it stays open enough that ideas can travel freely across the people who need them.</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--muted);margin-top:4px;">Andrew Morton &middot; Palmer Lake, CO</p>
+  </div>
+
+  <!-- ===================== PART TWO ===================== -->
+  <section class="part" id="part-two">
+    <span class="kick">Part Two</span>
+    <h2>Field Extensions</h2>
+    <p class="lede-it">Added at Version 3.0, extended at Version 4.0. The core above is a design. This section is a test report: what the protocol taught about itself when run, at length and under real stakes, to produce a complete body of technical work. The core did not need to change. It needed to be run — and running it produced everything below. Nothing here alters the Master Record; it extends it. Entries added after V3.0 are marked with the version that introduced them.</p>
+  </section>
+
+  <div class="body">
+    <h3>The Transfer Mechanism</h3>
+    <p>The running-master method has one structural limit: the working session lives in a bounded context. Fill it, and without a handoff the working memory evaporates. Version 3 adds the solution, field-derived:</p>
+    <p>A session is made portable and restartable with exactly four artifacts:</p>
+    <ol class="arts">
+      <li><b>Timestamped session</b> — the continuity anchor; establishes that a restart is resumption, not a fresh beginning, and places everything in sequence.</li>
+      <li><b>Knowledge file</b> — the canon: decisions and their reasoning, current document versions, open questions, standing conventions, compartment rules. The load-bearing artifact; if only one survives, it is this one.</li>
+      <li><b>Abridged transcript</b> — the texture the knowledge file cannot hold: the working register, the shorthand, the correction patterns, the shared dialect. What lets a fresh AI instance resume at thought-speed instead of translation-speed.</li>
+      <li><b>User background briefing</b> — the receiver profile: who the operator is, how they work, their values and boundaries. What makes the translation layer theirs rather than generic.</li>
+    </ol>
+    <p class="runin"><b>Bounded fidelity is the design target, not a concession.</b> Lossless transfer of a working context is impossible; insisting on it kills the mechanism. The handoff preserves the load-bearing structure and accepts graceful degradation of the incidental. Known, bounded loss is what makes the transfer robust.</p>
+    <p class="runin"><b>Substrate independence follows.</b> With the four artifacts, a session reboots on any capable system — the AI is the swappable component; the artifacts are the persistent record. The protocol rides on top of whatever model is underneath, which future-proofs the method against any single vendor's context length, memory features, or continuity. In practice the mechanism's first real job was not surviving an interruption — it was enabling deliberate multi-model routing: sending generative lifts to one model and reasoning-continuity work to another, operator's choice, task by task, with the master record as the clean handoff layer between them.</p>
+
+    <div class="box">
+      <div class="boxhead">
+        <span class="boxtitle">Frames travel with artifacts</span>
+        <span class="pill">Added v4.0</span>
+      </div>
+      <p>The transfer mechanism succeeds at what it was built for and carries one thing it was not designed to catch. A document produced inside a tuned session encodes that session's framing in its structure — not as claims a reviewer could check, but as which material was treated as settled background and which as finding. Loaded into a fresh session as source, it reads as evidence rather than as prior output, and the frame enters as premise without ever having been argued in front of the instance now relying on it. The artifact is the one thing that crosses the boundary intact, so the frame crosses with it while everything that might have contested it stays behind in the closed window.</p>
+      <p>Compounded across a chain, this is the characteristic failure: document three sound relative to two, two relative to one, every citation verified, the framing of document one propagating through all of them unexamined. Three controls apply. Build against something external where the work allows it — a specification another party implements fails loudly when the framing was wrong, while an analysis that need only persuade does not fail at all. Carry provenance inside the artifact: mark what is established, what is a working assumption, and what would falsify it, so the handoff cannot present scaffolding and finding at equal weight. Re-open premises, not conclusions, in a clean session — the untuned instance names as assumptions what the tuned one could only read as background. This is the compartment check turned inward: the compartment rules keep sensitive content from leaking into public artifacts; this keeps a private frame from leaking into a public premise.</p>
+    </div>
+
+    <h3>Managing the Collaboration</h3>
+    <p class="lede-it" style="margin-top:4px">Field findings about the operator's side of the protocol — the skills that made the production run work, named so they can be taught.</p>
+    <p class="runin"><b>Model the collaborator as a knowable system.</b> The operator's core skill is not clever instruction; it is modeling the collaborator — human or AI — as an instrument with a legible transfer function, and assigning only the tasks it runs clean on. The seam is drawn at one question: does this input have a reason to change? Stable inputs (established standards, catalogs, vocabularies, the operator's own recalled experience) delegate cleanly to a recall-and-reconciliation system. Volatile inputs (which reviewer to trust, when to commit, what a live situation will do) stay with the operator. Volatile judgment retained; stable reconciliation delegated.</p>
+    <p class="runin"><b>Convert invention into reconciliation.</b> The AI collaborator is weak at cold invention and strong at populating a framework with established variables. The operator's move is to supply the external anchors and a tie-breaking rule, converting "invent X" (weak axis) into "cross-reference X against these sources; precedence rule as follows" (strong axis). Output quality is designed into the task.</p>
+    <p class="runin"><b>Outsource the adversarial function — and multi-source it.</b> The operator cannot red-team their own work, and the resident collaborator cannot honestly red-team a framework it helped build; shared context is shared blind spots. The field-proven arrangement is independent adversarial layers, each sourced so it does not share the blind spots of what it tests: human review by domain experts; the resident AI against the drafts, explicitly not validating its own output; and a separate red team on a different model from a different vendor, so no training lineage or house bias is shared. This is single-source-dependency refusal applied to judgment itself.</p>
+    <p class="runin"><b>The competency exam generalizes.</b> The method for vetting expertise outside one's own fluency — probe the behavior of expertise rather than its content (forced compression, involuntary reach into the specialist toolkit, a wrong assumption stated confidently that a real expert cannot leave uncorrected) — works on AI collaborators as on people. The signature of competence is domain-independent and reads from outside the field.</p>
+    <p class="runin"><b>Enforce the working discipline on the meta-layer.</b> The sharpest finding: an operator's quality disciplines — simplicity, subtraction, build only where building is needed — must be pointed at the strategy and method documents as hard as at the object of the work, because complexity hides best in the compartment the reviewers cannot see. In the production run, the most over-engineered artifact lived in the private strategy layer and survived every review until the subtraction discipline was deliberately aimed at it.</p>
+
+    <h3>Running the Master</h3>
+    <p class="lede-it" style="margin-top:4px">Practices that emerged under load and earned protocol status.</p>
+    <p class="runin"><b>The sweep.</b> Work accretes in a running pile between checkpoints; on the operator's signal, the pile is folded into the canonical documents, versions advance, a manifest is posted, and the pile resets. The running session is the master; the documents are its compiled outputs. This turns a conversation into a versioned production environment.</p>
+    <p class="runin"><b>The register.</b> Past a handful of documents, a family needs a front door: a map of relationships, a versioned register with supersession ("the register governs on disagreement"), stable document identifiers, and reading paths by role. Borrowed from formal document-control practice — distilled, cost-paid operational wisdom — with the objective adapted from containment to entry.</p>
+    <p class="runin"><b>Compartments.</b> Sensitive strands are kept separate from public ones inside the same master; the master itself is the only place both coexist. A mechanical check that compartment content has not leaked into public artifacts runs before anything is shared.</p>
+    <p class="runin"><b>Forced-synthesis artifacts.</b> Some documents (roadmaps, registers, baselines) are valuable less for their content than for what building them forces the operator and collaborator to reconcile. Producing the artifact is the audit. Schedule them for that reason.</p>
+    <p class="runin"><b>The scenario is the universal evaluation interface.</b> Specifications and formal analyses are specialist dialects; an imagined operational narrative is the one format every stakeholder runs natively. Narrative coherence is itself an audit — the places a story resists being told are the places the design has an unwritten assumption. Populated with real reviewers as resisting role-players, the scenario becomes a group exercise, and the decision-architecture, not any single component, becomes the thing under test.</p>
+
+    <h3>The Method in the World</h3>
+    <p class="runin"><b>Anchor-word discipline.</b> COMMONS is a communication protocol. It is never described as prompt engineering, because the current culture files that phrase under "trick" before examining the contents. The reduction is mechanically true and categorically misleading — the way a symphony is "air-pressure management."</p>
+    <p class="runin"><b>The output rehabilitates the method.</b> The strongest argument for the protocol is not an argument; it is an undeniable artifact the protocol produced. A skeptic can wave off a framework document; the same skeptic cannot wave off a rigorous, reviewed, complete body of work with a record behind it. Sequence accordingly: artifact first, method second.</p>
+    <p class="runin"><b>Contribution before initiation.</b> A collaborator earns the deeper (method) layer by working the urgent (object) layer first — and the object work is itself the best onboarding to the method, because the collaborator experiences the output quality before being told how it was produced.</p>
+    <p class="runin"><b>Convergence is genealogy, not magic.</b> When the AI collaborator's instincts match the winning real-world standards, that is common cause, not coincidence: legibility drives adoption drives documentation drives training density drives fluency. The operator's check is the bias this implies — the AI over-reaches for the popular standard even where a quieter, better one exists; domain-tacit knowledge, which professionals hold but the public record under-documents, is the operator's to supply.</p>
+
+    <h3>Retired Riders</h3>
+    <p>Per the principle of adopting a pattern and dropping its vestige, some early scaffolding is retired from active status and preserved here as a documented option for operators whose contexts genuinely need it:</p>
+    <div class="riders">
+      <div class="rider"><b>Heavy per-exchange ritual.</b> The value lives in the canon, the sweep, and the shared dialect, not in ceremony; session mechanics should stay as light as the work allows. Retained as an option for multi-operator or formal-records settings.</div>
+      <div class="rider"><b>Single-substrate assumptions.</b> Any language tying the method to one platform's memory or continuity is retired; the four-artifact transfer supersedes it.</div>
+      <div class="rider"><b>Validation-by-collaborator.</b> Any implication that the resident AI's agreement validates the work is retired and reversed: the resident collaborator is explicitly not the check on its own output. Validation is external and multi-sourced.</div>
+    </div>
+    <p>Nothing retired is deleted. A future steward with a different threat model or team may re-adopt any of it deliberately.</p>
+  </div>
+
+  <!-- ===================== PART THREE ===================== -->
+  <section class="part" id="part-three">
+    <span class="kick">Part Three</span>
+    <h2>Plain Language Guide</h2>
+  </section>
+
+  <div class="body">
+    <h3>Start Here</h3>
+    <div class="sub">What is this?</div>
+    <p>COMMONS is a compression tool for big ideas.</p>
+    <p>You write down your idea once, as completely and honestly as you can. Then you hand it to an AI with one simple instruction about who needs to understand it. The AI does the rest — it translates the idea into language that works for that specific person.</p>
+    <p>Same idea. Different people. No dumbing down. Just the right door for whoever is walking through it.</p>
+
+    <div class="box remember">
+      <div class="boxhead"><span class="boxtitle">The one thing to remember</span></div>
+      <p>The document is the master. The AI is the translator. You are the person who decides who needs to understand the idea and how.</p>
+      <p>You don't need to rewrite anything. You just need one line telling the AI who it's talking to.</p>
+    </div>
+
+    <h3>Try these</h3>
+    <p class="lede-it" style="margin-top:2px">Copy and paste any of these to get started.</p>
+
+    <div class="chipgroup">
+      <div class="cat">For your customers</div>
+      <div class="chip">Explain this to a homeowner who just had a flood and is stressed out about insurance.</div>
+      <div class="chip">How would this help me explain my services to a first-time customer?</div>
+      <div class="chip">Write me a simple one-page summary of this for someone who has never heard of my business.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For your team</div>
+      <div class="chip">Explain this to a new employee on their first week.</div>
+      <div class="chip">What are the three most important things someone needs to know to do this job well?</div>
+      <div class="chip">Turn this into a simple checklist for a technician in the field.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For other businesses</div>
+      <div class="chip">How could this apply to a small business owner who needs to explain technical work to non-technical clients?</div>
+      <div class="chip">What's the business opportunity here for someone in the service industry?</div>
+      <div class="chip">Explain this to someone who runs a carpet cleaning and restoration business.</div>
+    </div>
+
+    <div class="chipgroup">
+      <div class="cat">For understanding the idea itself</div>
+      <div class="chip">Explain this in plain English like I have no technical background.</div>
+      <div class="chip">What problem does this solve and why does it matter?</div>
+      <div class="chip">Give me three specific things I could do with this tomorrow.</div>
+    </div>
+
+    <h3>How it works — simply</h3>
+    <ol class="steps">
+      <li>Hand this document to an AI (Claude, ChatGPT, or any capable AI assistant).</li>
+      <li>Type one sentence about who you're trying to reach or what you want to know.</li>
+      <li>Read what comes back. Ask follow-up questions if you need to.</li>
+      <li>That's it. The document did the work.</li>
+    </ol>
+
+    <h3>One tip that makes it work better</h3>
+    <p>The more specific your instruction, the better the answer. Instead of "explain this" try "explain this to a homeowner who is worried about mold after a flood." The AI uses that context to open the right door.</p>
+    <p class="closing-it">The idea is yours to use. Pass it on if it helps someone.</p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.05em;color:var(--muted);margin-top:10px;">Andrew Morton &middot; Palmer Lake, CO</p>
+  </div>
+
+  <!-- ===================== COLOPHON ===================== -->
+  <footer class="colophon">
+    <div class="mark">COMMONS</div>
+    <div class="sig">End of the protocol.<br>Andrew Morton<br>September 2026 — Palmer Lake, Colorado</div>
+    <div class="foot">
+      A living master &middot; model-agnostic &middot; free to build on<br>
+      Hand it to an AI &middot; give it one instruction
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
