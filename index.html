@@ -1091,6 +1091,54 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
 .commons-anchor a{color:var(--ink);text-decoration:none;border-bottom:1px solid #8a6a3c;font-weight:600}
 .commons-anchor a:hover{color:#8a6a3c}
 
+/* ---------- WORKSHOP — persistent button area (outbound tools/apps) ----------
+   Standing furniture, not a dated tile. A labeled band holding app-buttons
+   that open live tools hosted off-site. Each button samples its destination's
+   brand. First: the Morton Millworks CNC toolbox (forest green + copper +
+   cream, Oswald display, the shop's V-bit mark). Add more .appbtn cards as
+   tools ship — the row reflows automatically. */
+.workshop{margin:26px 0 0}
+.workshop-head{display:flex;align-items:center;gap:14px;padding:0 0 12px}
+.workshop-head h3{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink);font-weight:700;
+}
+.workshop-head .rule{flex:1;height:1px;background:var(--ink)}
+.workshop-head .kicker{
+  font-family:'Fraunces',Georgia,serif;font-style:italic;
+  font-variation-settings:"opsz" 18,"SOFT" 80,"wght" 400;
+  font-size:14px;color:var(--muted);
+}
+.workshop-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.appbtn{
+  display:flex;align-items:center;gap:16px;text-decoration:none;
+  background:#24402f;color:#f1e9d8;
+  border:1px solid #1b3124;border-top:3px solid #b08642;
+  padding:16px 18px;transition:background .15s ease;
+}
+.appbtn:hover{background:#2c4e39}
+.appbtn .mark{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:58px}
+.appbtn .mark svg{width:30px;height:34px}
+.appbtn .mark .wm{font-family:'Oswald',sans-serif;font-weight:700;font-size:9px;letter-spacing:.18em;color:#b08642;text-align:center;line-height:1.25}
+.appbtn .body{flex:1;min-width:0}
+.appbtn .cat{font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#cba063;font-weight:600}
+.appbtn .nm{display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;color:#f1e9d8;margin:3px 0 0}
+.appbtn .ds{display:block;font-size:13px;line-height:1.4;color:#d8cdb0;margin-top:6px}
+.appbtn .go{
+  flex:none;align-self:center;
+  font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:#f1e9d8;border:1px solid #b08642;border-radius:3px;padding:8px 12px;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s ease,color .15s ease;
+}
+.appbtn:hover .go{background:#b08642;color:#24402f}
+.appbtn .go .ext{font-size:10px;opacity:.8}
+@media(max-width:520px){
+  .appbtn{flex-wrap:wrap;gap:12px 14px}
+  .appbtn .mark{flex-direction:row;width:auto;gap:9px}
+  .appbtn .go{margin-left:auto}
+}
+
 /* ---------- WIRE (RSS placeholder) ---------- */
 .wire{
   border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
@@ -1188,7 +1236,7 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
   <div class="flag">
     <span>Palmer Lake, Colorado</span>
     <!-- DATELINE — bump this to the current date on every index update. -->
-    <span>Sunday, November 29, 2026</span>
+    <span>Thursday, December 17, 2026</span>
   </div>
 
   <!-- ============================================================
@@ -1374,6 +1422,33 @@ a.lead-veil.released:hover .veil-cta{color:var(--ink);border-bottom-color:var(--
       </div>
     </div>
 
+  </section>
+
+  <!-- ============================================================
+       WORKSHOP — persistent button area (outbound tools / apps)
+       Standing furniture. Add more <a class="appbtn"> cards to the
+       .workshop-row as tools ship; the row reflows on its own.
+       ============================================================ -->
+  <section class="workshop" aria-label="Workshop — shop tools">
+    <div class="workshop-head">
+      <h3>Workshop</h3>
+      <div class="rule"></div>
+      <div class="kicker">Tools you can open</div>
+    </div>
+    <div class="workshop-row">
+      <a class="appbtn" href="https://mortonmillworks.com/tools/morton-millworks-toolbox.html" target="_blank" rel="noopener" aria-label="Open the Morton Millworks CNC toolbox — opens on mortonmillworks.com">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="5 1 24 27" fill="none" stroke="#f1e9d8" stroke-width="1.5" stroke-linecap="round"><circle cx="17" cy="5" r="2.3"/><path d="M17 7.3 8 26M17 7.3 26 26"/><path d="M10.5 16.5h13" stroke="#b08642" stroke-width="1.3"/></svg>
+          <span class="wm">MORTON<br>MILLWORKS</span>
+        </span>
+        <span class="body">
+          <span class="cat">CNC &amp; Woodworking</span>
+          <span class="nm">CNC Toolbox</span>
+          <span class="ds">Browser tools for the shop &mdash; bit profiles, V-carve inlays, dovetails, shelf &amp; gear layouts. Nothing to install, nothing uploaded.</span>
+        </span>
+        <span class="go">Open <span class="ext">&#8599;</span></span>
+      </a>
+    </div>
   </section>
 
   <!-- ============================================================
